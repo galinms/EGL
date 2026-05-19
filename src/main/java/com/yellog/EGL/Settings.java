@@ -1,7 +1,7 @@
-package org.example;
+package com.yellog.EGL;
 
 import com.yellog.point.point2.Point2P;
-import com.yellog.point.vector3.Point3F;
+import com.yellog.point.point3.Point3F;
 import org.lwjgl.opengl.DisplayMode;
 import org.lwjgl.opengl.GL11;
 

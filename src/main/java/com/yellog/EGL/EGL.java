@@ -1,13 +1,13 @@
-package org.example;
+package com.yellog.EGL;
 
 import com.yellog.point.point2.Point2;
 import com.yellog.point.point2.Point2D;
 import com.yellog.point.point2.Point2F;
 import com.yellog.point.point2.Point2I;
-import com.yellog.point.vector3.Point3;
-import com.yellog.point.vector3.Point3D;
-import com.yellog.point.vector3.Point3F;
-import com.yellog.point.vector3.Point3I;
+import com.yellog.point.point3.Point3;
+import com.yellog.point.point3.Point3D;
+import com.yellog.point.point3.Point3F;
+import com.yellog.point.point3.Point3I;
 import org.lwjgl.opengl.GL11;
 
 public final class EGL {
@@ -18,24 +18,96 @@ public final class EGL {
         GL11.glVertex2i(point.getX(), point.getY());
     }
 
+    public static void glVertex2i(Point2I point1, Point2I point2) {
+        GL11.glVertex2i(point1.getX() + point2.getX(), point1.getY() + point2.getY());
+    }
+
+    public static void glVertex2ix(Point2I point1, Point2I point2) {
+        GL11.glVertex2i(point1.getX() + point2.getX(), point1.getY());
+    }
+
+    public static void glVertex2iy(Point2I point1, Point2I point2) {
+        GL11.glVertex2i(point1.getX(), point1.getY() + point2.getY());
+    }
+
     public static void glVertex2i(Point2<Integer> point) {
         glVertex2i((Point2I) point);
+    }
+
+    public static void glVertex2i(Point2<Integer> point1, Point2<Integer> point2) {
+        glVertex2i((Point2I) point1, (Point2I) point2);
+    }
+
+    public static void glVertex2ix(Point2<Integer> point1, Point2<Integer> point2) {
+        glVertex2ix((Point2I) point1, (Point2I) point2);
+    }
+
+    public static void glVertex2iy(Point2<Integer> point1, Point2<Integer> point2) {
+        glVertex2iy((Point2I) point1, (Point2I) point2);
     }
 
     public static void glVertex2d(Point2D point) {
         GL11.glVertex2d(point.getX(), point.getY());
     }
 
+    public static void glVertex2d(Point2D point1, Point2D point2) {
+        GL11.glVertex2d(point1.getX() + point2.getX(), point1.getY() + point2.getY());
+    }
+
+    public static void glVertex2dx(Point2D point1, Point2D point2) {
+        GL11.glVertex2d(point1.getX() + point2.getX(), point1.getY());
+    }
+
+    public static void glVertex2dy(Point2D point1, Point2D point2) {
+        GL11.glVertex2d(point1.getX(), point1.getY() + point2.getY());
+    }
+
     public static void glVertex2d(Point2<Double> point) {
-        glVertex2d((Point2D) (point));
+        glVertex2d((Point2D) point);
+    }
+
+    public static void glVertex2d(Point2<Double> point1, Point2<Double> point2) {
+        glVertex2d((Point2D) point1, (Point2D) point2);
+    }
+
+    public static void glVertex2dx(Point2<Double> point1, Point2<Double> point2) {
+        glVertex2dx((Point2D) point1, (Point2D) point2);
+    }
+
+    public static void glVertex2dy(Point2<Double> point1, Point2<Double> point2) {
+        glVertex2dy((Point2D) point1, (Point2D) point2);
     }
 
     public static void glVertex2f(Point2F point) {
         GL11.glVertex2f(point.getX(), point.getY());
     }
 
+    public static void glVertex2f(Point2F point1, Point2F point2) {
+        GL11.glVertex2f(point1.getX() + point2.getX(), point1.getY() + point2.getY());
+    }
+
+    public static void glVertex2fx(Point2F point1, Point2F point2) {
+        GL11.glVertex2f(point1.getX() + point2.getX(), point1.getY());
+    }
+
+    public static void glVertex2fy(Point2F point1, Point2F point2) {
+        GL11.glVertex2f(point1.getX(), point1.getY() + point2.getY());
+    }
+
     public static void glVertex2f(Point2<Float> point) {
-        glVertex2f((Point2F) (point));
+        glVertex2f((Point2F) point);
+    }
+
+    public static void glVertex2f(Point2<Float> point1, Point2<Float> point2) {
+        glVertex2f((Point2F) point1, (Point2F) point2);
+    }
+
+    public static void glVertex2fx(Point2<Float> point1, Point2<Float> point2) {
+        glVertex2fx((Point2F) point1, (Point2F) point2);
+    }
+
+    public static void glVertex2fy(Point2<Float> point1, Point2<Float> point2) {
+        glVertex2fy((Point2F) point1, (Point2F) point2);
     }
 
     public static void glColor3d(Point3D point) {
@@ -43,7 +115,7 @@ public final class EGL {
     }
 
     public static void glColor3d(Point3<Double> point) {
-        glColor3d((Point3D) (point));
+        glColor3d((Point3D) point);
     }
 
     public static void glColor3i(Point3I point) {
@@ -51,19 +123,23 @@ public final class EGL {
     }
 
     public static void glColor3i(Point3<Integer> point) {
-        glColor3i((Point3I) (point));
+        glColor3i((Point3I) point);
     }
 
     public static void glColor3i(int r, int g, int b) {
         GL11.glColor3d(r / 255d, g / 255d, b / 255d);
     }
 
+    public static void glTranslated(Point2D point) {
+        GL11.glTranslated(point.getX(), point.getY(), 0);
+    }
+
     public static void glTranslated(Point2I point) {
         GL11.glTranslated(point.getX(), point.getY(), 0);
     }
 
-    public static void glTranslated(Point2<Integer> point) {
-        glTranslated((Point2I) point);
+    public static void glTranslated(Point2<Double> point) {
+        glTranslated((Point2D) point);
     }
 
     public static void glTranslated(Point3I point) {
