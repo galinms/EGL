@@ -20,6 +20,5 @@ public class KeyBindBiSwitch<T> extends KeyBind {
     @Override
     public void keyTyped(boolean state) {
         consumer.accept(state, object);
-        System.out.println(state);
     }
 }
