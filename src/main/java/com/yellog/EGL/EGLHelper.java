@@ -4,14 +4,20 @@ import com.yellog.EGL.keyBind.IKeyBind;
 import com.yellog.EGL.keyBind.KeyBind;
 import com.yellog.EGL.keyBind.KeyBindBiSwitch;
 import com.yellog.EGL.keyBind.KeyBindSwitch;
+import com.yellog.point.point2.Point2D;
+import com.yellog.point.point3.Point3I;
 import org.lwjgl.LWJGLException;
 import org.lwjgl.opengl.Display;
 import org.lwjgl.opengl.GL11;
+import org.newdawn.slick.TrueTypeFont;
 
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
+
+import static org.lwjgl.opengl.GL11.GL_BLEND;
+import static org.lwjgl.opengl.GL11.GL_QUADS;
 
 public final class EGLHelper implements IKeyBind {
 
@@ -22,7 +28,7 @@ public final class EGLHelper implements IKeyBind {
     public static final MouseInfo mouseInfo = new MouseInfo();
     public static final KeyboardInfo keyboardInfo = new KeyboardInfo();
 
-    public static Core core = new CoreManager(new CoreManager.NullCore());
+    public static Core core = new rainbowCore();
 
     private final Map<KeyBind.Key, List<KeyBind>> globalKeyBinds = new HashMap<>();
 
@@ -41,6 +47,10 @@ public final class EGLHelper implements IKeyBind {
         if (settings.enableBlend) {
             GL11.glEnable(GL11.GL_BLEND);
             GL11.glBlendFunc(settings.blendFunc.getX(), settings.blendFunc.getY());
+
+            EGL.font = new TrueTypeFont(new java.awt.Font("Times New Roman", java.awt.Font.PLAIN, 12), false);
+
+            GL11.glDisable(GL_BLEND);
         }
         GL11.glOrtho(0D, settings.mode.getWidth(), settings.mode.getHeight(), 0D, -1D, 1D);
         GL11.glMatrixMode(GL11.GL_MODELVIEW);
@@ -49,8 +59,6 @@ public final class EGLHelper implements IKeyBind {
 
         HELPER = new EGLHelper();
         keyboardInfo.addIKeyBind(HELPER);
-        keyboardInfo.addIKeyBind(core);
-
     }
 
     public static void run() {
@@ -68,6 +76,14 @@ public final class EGLHelper implements IKeyBind {
             Display.sync(settings.fps);
         }
         Display.destroy();
+    }
+
+    static void enableBlend() {
+        if (settings.enableBlend) GL11.glEnable(GL_BLEND);
+    }
+
+    static void disableBlend() {
+        if (settings.enableBlend) GL11.glDisable(GL_BLEND);
     }
 
     public static void addGlobalKeyBind(KeyBind keyBind) {
@@ -110,6 +126,70 @@ public final class EGLHelper implements IKeyBind {
 
     public Map<KeyBind.Key, List<KeyBind>> getKeyBinds() {
         return Map.of();
+    }
+
+    public static final class rainbowCore implements Core {
+
+        @Override
+        public void load() {
+
+        }
+
+        @Override
+        public void unload() {
+
+        }
+
+        int i = 0;
+
+        double mx = settings.mode.getWidth() / 6d;
+        int my = settings.mode.getHeight();
+        // кожзгсф
+        @Override
+        public boolean update() {
+
+            GL11.glBegin(GL_QUADS);
+
+            List<Point3I> colors = List.of(
+                    new Point3I(255, 0, 0),
+                    new Point3I(255, 165, 0),
+                    new Point3I(255, 255, 0),
+                    new Point3I(0, 128, 0),
+                    new Point3I(66, 170, 255),
+                    new Point3I(0, 0, 255),
+                    new Point3I(139, 0, 255)
+            );
+
+
+            int j = (int) (i / mx);
+            drawQuad(new Point2D(i, 100), new Point2D(mx*(j + 1) - i, 100),
+                    EGL.colorRange((i - j * mx) / mx, colors.get(j), colors.get(j+1)),
+                    colors.get(j+1));
+
+            drawQuad(new Point2D(mx*(j+1), 100), new Point2D(i - j*mx, 100),
+                    colors.get(j+1),
+                    EGL.colorRange((i - j * mx) / mx, colors.get(j+1), colors.get(j+2)));
+
+            for (int i = 0; i < 6; i++)
+                drawQuad(new Point2D(mx * i, 0), new Point2D(mx, 100), colors.get(i), colors.get(i + 1));
+
+            GL11.glEnd();
+
+            if (i >= mx*5 - 1) i = 0;
+            else i++;
+
+            return true;
+        }
+
+        private void drawQuad(Point2D position, Point2D size, Point3I color1, Point3I color2) {
+            EGL.glColor3i(color1);
+            EGL.glVertex2d(position);
+            EGL.glVertex2dy(position, size);
+            EGL.glColor3i(color2);
+            EGL.glVertex2d(position, size);
+            EGL.glVertex2dx(position, size);
+        }
+
     }
 
 }

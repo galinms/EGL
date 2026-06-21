@@ -1,5 +1,6 @@
 package com.yellog.EGL;
 
+import com.yellog.EGL.keyBind.IKeyBind;
 import com.yellog.EGL.keyBind.KeyBind;
 
 import java.util.ArrayList;
@@ -7,11 +8,14 @@ import java.util.Arrays;
 import java.util.List;
 import java.util.Map;
 
-public final class CoreManager implements Core {
+public final class CoreManager implements Core, IKeyBind {
 
     private final List<Core> cores = new ArrayList<>();
-    private int currentCore = 0;
-    private int nextCore = -1;
+    private int currentCoreId = 0;
+    private int nextCoreId = -1;
+
+    private Core currentCore = null;
+    private boolean isCurrentCoreKeyBind = false;
 
     public CoreManager(Core core) {
         this.cores.add(core);
@@ -34,12 +38,27 @@ public final class CoreManager implements Core {
     }
 
     public Core getCurrentCore() {
-        return cores.get(currentCore);
+        return currentCore;
+    }
+
+    private IKeyBind getKeyBindCore() {
+        return (IKeyBind) currentCore;
+    }
+
+    public int getCurrentCoreId() {
+        return currentCoreId;
     }
 
     public void setCurrentCore(int number) {
         isIn(number);
-        this.nextCore = number;
+        this.nextCoreId = number;
+    }
+
+    private void updateCurrentCore() {
+        currentCoreId = nextCoreId;
+        currentCore = getCore(currentCoreId);
+
+        isCurrentCoreKeyBind = currentCore instanceof IKeyBind;
     }
 
     public boolean isInSize(int number) {
@@ -68,28 +87,29 @@ public final class CoreManager implements Core {
 
     @Override
     public void addKeyBind(KeyBind keyBind) {
-        getCurrentCore().addKeyBind(keyBind);
+        if (isCurrentCoreKeyBind) getKeyBindCore().addKeyBind(keyBind);
     }
 
     @Override
     public void removeKeyBind(KeyBind keyBind) {
-        getCurrentCore().removeKeyBind(keyBind);
+        if (isCurrentCoreKeyBind) getKeyBindCore().removeKeyBind(keyBind);
     }
 
     @Override
     public void updateKeyBind(int key, boolean state, List<KeyboardInfo.Key> keys) {
-        getCurrentCore().updateKeyBind(key, state, keys);
+        if (isCurrentCoreKeyBind) getKeyBindCore().updateKeyBind(key, state, keys);
     }
 
     public Map<KeyBind.Key, List<KeyBind>> getKeyBinds() {
-        return getCurrentCore().getKeyBinds();
+        if (isCurrentCoreKeyBind) return getKeyBindCore().getKeyBinds();
+        return Map.of();
     }
 
     private void checkNextCore() {
-        if (nextCore != -1) {
+        if (nextCoreId != -1) {
             unload();
-            currentCore = nextCore;
-            nextCore = -1;
+            updateCurrentCore();
+            nextCoreId = -1;
             load();
         }
     }

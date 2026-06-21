@@ -1,17 +1,16 @@
 package com.yellog.EGL.menus;
 
 import com.yellog.EGL.EGLHelper;
-import com.yellog.EMouseEvent;
-import com.yellog.EMouseListener;
 import com.yellog.point.point2.Point2I;
 
 public class EComponent {
 
-    private static final Point2I baseSize = new Point2I(100, 100);
+    protected static final Point2I mouse = EGLHelper.mouseInfo.position;
+    protected static final Point2I windowSize = new Point2I(EGLHelper.settings.mode.getWidth(), EGLHelper.settings.mode.getHeight());
 
-    private final Point2I position = Point2I.point0(), size = baseSize;
+    protected static final Point2I baseSize = new Point2I(100, 100);
 
-    public final EMouseListener keyListener = new EMouseListener();
+    private final Point2I position = Point2I.point0(), size = new Point2I(baseSize);
 
     public EComponent(Point2I position, Point2I size) {
         this.position.set(position);
@@ -38,19 +37,11 @@ public class EComponent {
     }
 
     public boolean isInArea(Point2I point) {
-        return this.position.moreA(point) && new Point2I(position).add(size).lessA(point);
+        return point.isInAreaSum(position, size);
     }
 
-    public void update() {
-        if (EGLHelper.mouseInfo.isFirstTick(0)) keyListener.mousePressed(new EMouseEvent(new Point2I(EGLHelper.mouseInfo.position), 0, System.currentTimeMillis(), EMouseEvent.Mode.PRESSED));
-        if (EGLHelper.mouseInfo.isFirstTickReleased(0)) keyListener.mouseReleased(new EMouseEvent(new Point2I(EGLHelper.mouseInfo.position), 0, System.currentTimeMillis(), EMouseEvent.Mode.RELEASED));
+    public void update() {}
 
-        if (EGLHelper.mouseInfo.position.equals(EGLHelper.mouseInfo.lastPosition)) return;
-
-        if (isInArea(EGLHelper.mouseInfo.position) && !isInArea(EGLHelper.mouseInfo.lastPosition)) keyListener.mouseEntered(new EMouseEvent(new Point2I(EGLHelper.mouseInfo.position), -1, System.currentTimeMillis(), EMouseEvent.Mode.ENTERED));
-        else if (!isInArea(EGLHelper.mouseInfo.position) && isInArea(EGLHelper.mouseInfo.lastPosition)) keyListener.mouseEntered(new EMouseEvent(new Point2I(EGLHelper.mouseInfo.position), -1, System.currentTimeMillis(), EMouseEvent.Mode.EXITED));
-
-    }
     public void draw() {}
 
 }

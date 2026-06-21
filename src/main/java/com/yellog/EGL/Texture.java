@@ -34,7 +34,7 @@ public class Texture {
 
     public void draw(Region region) {
         GL11.glPushMatrix();
-        EGL.glTranslated(region.drawPosition);
+        EGL.glTranslatei(region.drawPosition);
         if (region.angel != 0) {
             EGL.glTranslated(region.start);
             GL11.glRotated(region.angel, 0, 0, 1);

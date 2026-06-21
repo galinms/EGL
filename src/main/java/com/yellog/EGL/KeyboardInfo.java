@@ -2,7 +2,9 @@ package com.yellog.EGL;
 
 import com.yellog.EGL.keyBind.IKeyBind;
 import com.yellog.EGL.keyBind.KeyBind;
-import com.yellog.EGL.keyBind.KeyBindBiSwitch;
+import com.yellog.EGL.menus.EButton;
+import com.yellog.EGL.menus.IButtonListener;
+import com.yellog.point.point2.Point2D;
 import org.lwjgl.LWJGLException;
 import org.lwjgl.input.Keyboard;
 
@@ -98,7 +100,42 @@ public final class KeyboardInfo {
     }
 
     public static void main(String[] args) throws LWJGLException {
-        EGLHelper.core.addKeyBind(new KeyBindBiSwitch<>(new KeyBind.Key(Keyboard.KEY_E), (b, o) -> System.out.println(1), null));
+
+        IButtonListener listener = new IButtonListener() {
+            @Override
+            public void buttonDown(int id) {
+                System.out.println(id + ": up");
+            }
+
+            @Override
+            public void buttonUp(int id) {
+                System.out.println(id + ": down");
+            }
+        };
+
+        EGLHelper.core = new Core() {
+            @Override
+            public void load() {
+
+            }
+
+            @Override
+            public void unload() {
+
+            }
+
+            final EButton b = new EButton(new Point2D(100, 100), new Point2D(100, 200), 0, listener);
+
+            @Override
+            public boolean update() {
+                b.update();
+                b.draw();
+                return true;
+            }
+        };
+
+        EGLHelper.settings.enableBlend = true;
+
         EGLHelper.load();
         EGLHelper.run();
     }

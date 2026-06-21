@@ -1,5 +1,6 @@
 package com.yellog.EGL;
 
+import com.yellog.EGL.keyBind.IKeyBind;
 import com.yellog.EGL.keyBind.KeyBind;
 import com.yellog.EGL.keyBind.KeyBindBiSwitch;
 import com.yellog.EGL.keyBind.KeyBindSwitch;
@@ -9,7 +10,7 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
-public abstract class AbstractCore implements Core {
+public abstract class AbstractCore implements Core, IKeyBind {
 
     private final Map<KeyBind.Key, List<KeyBind>> keyBinds = new HashMap<>();
 
